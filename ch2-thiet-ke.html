@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Lập kế hoạch & Thiết kế - Viettel Networks</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<img src="logo-viettel.png" alt="Viettel Networks" class="slide-logo">
+<div class="copyright">Bản quyền thuộc về Phòng Nhân sự — Tổng Công ty Mạng lưới Viettel</div>
+<div class="progress-bar" id="progress"></div>
+<div class="slide-deck" id="deck">
+
+<div class="slide title-slide active">
+<div class="slide-bg-decor"><svg width="100%" height="100%"><circle cx="88%" cy="22%" r="160" fill="#EE0033" opacity=".04"/><circle cx="12%" cy="78%" r="100" fill="#EE0033" opacity=".05"/></svg></div>
+<div class="slide-content">
+<span class="module-badge">CHƯƠNG 2</span>
+<h1>LẬP KẾ HOẠCH &<br>THIẾT KẾ SKILL</h1>
+<p class="subtitle">Xác định Use Case, viết YAML frontmatter chuẩn, và thiết kế cấu trúc kỹ thuật.</p>
+<div class="title-illust">
+<svg viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg" style="max-width:340px">
+<rect x="10" y="20" width="80" height="80" rx="12" fill="#FFF3E0" stroke="#FB8C00" stroke-width="2"/><text x="50" y="55" text-anchor="middle" font-size="22">💡</text><text x="50" y="78" text-anchor="middle" font-size="8" fill="#E65100">Ý tưởng</text>
+<path d="M100 60 L135 60" stroke="#888" stroke-width="2" marker-end="url(#ac2)"/>
+<rect x="145" y="20" width="80" height="80" rx="12" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/><text x="185" y="55" text-anchor="middle" font-size="22">📐</text><text x="185" y="78" text-anchor="middle" font-size="8" fill="#1565C0">Thiết kế</text>
+<path d="M235 60 L270 60" stroke="#888" stroke-width="2" marker-end="url(#ac2)"/>
+<rect x="280" y="20" width="80" height="80" rx="12" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/><text x="320" y="55" text-anchor="middle" font-size="22">🚀</text><text x="320" y="78" text-anchor="middle" font-size="8" fill="#2E7D32">Triển khai</text>
+<defs><marker id="ac2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#888"/></marker></defs>
+</svg>
+</div>
+<div class="meta"><span class="meta-item">⏱ 20 phút</span><span class="meta-item">📋 Chương 1</span></div>
+</div></div>
+
+<!-- XÁC ĐỊNH USE CASE -->
+<div class="slide">
+<div class="slide-bg-decor"><svg width="100%" height="100%"><rect x="85%" y="60%" width="200" height="200" rx="40" fill="#FFF3E0" opacity=".2" transform="rotate(20)"/></svg></div>
+<div class="slide-content">
+<h2>BƯỚC 1: XÁC ĐỊNH USE CASE</h2><div class="divider"></div>
+<div class="illust-row">
+<div class="illust-svg">
+<svg viewBox="0 0 180 200" width="170" xmlns="http://www.w3.org/2000/svg">
+<rect x="10" y="10" width="160" height="180" rx="14" fill="#FFF0F3" stroke="#EE0033" stroke-width="2"/>
+<text x="90" y="40" text-anchor="middle" font-size="14" fill="#EE0033" font-weight="700">4 CÂU HỎI</text>
+<line x1="30" y1="50" x2="150" y2="50" stroke="#EE0033" stroke-width="1" opacity=".3"/>
+<circle cx="40" cy="75" r="12" fill="#EE0033"/><text x="40" y="79" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">1</text><text x="60" y="79" font-size="9" fill="#555">Mục tiêu?</text>
+<circle cx="40" cy="108" r="12" fill="#EE0033"/><text x="40" y="112" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">2</text><text x="60" y="112" font-size="9" fill="#555">Luồng công việc?</text>
+<circle cx="40" cy="141" r="12" fill="#EE0033"/><text x="40" y="145" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">3</text><text x="60" y="145" font-size="9" fill="#555">Công cụ?</text>
+<circle cx="40" cy="174" r="12" fill="#EE0033"/><text x="40" y="178" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">4</text><text x="60" y="178" font-size="9" fill="#555">Best practices?</text>
+</svg>
+</div>
+<div class="illust-text">
+<ol class="steps">
+<li><strong>Mục tiêu:</strong> Người dùng muốn đạt được điều gì?</li>
+<li><strong>Luồng công việc:</strong> Quy trình nhiều bước nào cần thiết?</li>
+<li><strong>Công cụ:</strong> Cần tích hợp sẵn hay MCP?</li>
+<li><strong>Kiến thức:</strong> Best practices nào cần nhúng?</li>
+</ol>
+<div class="callout callout-viettel"><span class="callout-icon">🎯</span><div>Xác định <strong>2-3 use case cụ thể</strong> trước khi bắt tay vào!</div></div>
+</div>
+</div>
+</div></div>
+
+<!-- 3 DANH MỤC -->
+<div class="slide">
+<div class="slide-bg-decor"><svg width="100%" height="100%"><circle cx="50%" cy="88%" r="160" fill="#E8F5E9" opacity=".15"/></svg></div>
+<div class="slide-content">
+<h2>3 DANH MỤC USE CASE PHỔ BIẾN</h2><div class="divider"></div>
+<div class="card-grid cols-3">
+<div class="card red">
+<svg viewBox="0 0 60 50" width="50" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="50" height="40" rx="8" fill="#FFF0F3" stroke="#EE0033" stroke-width="1.5"/><line x1="15" y1="18" x2="45" y2="18" stroke="#EE0033" stroke-width="1.5"/><line x1="15" y1="26" x2="38" y2="26" stroke="#EE0033" stroke-width="1" opacity=".5"/><line x1="15" y1="34" x2="42" y2="34" stroke="#EE0033" stroke-width="1" opacity=".5"/></svg>
+<h4>1. Tạo tài liệu</h4><p>Đầu ra nhất quán, chất lượng cao</p><ul><li>Hướng dẫn phong cách</li><li>Cấu trúc mẫu</li><li>Checklist chất lượng</li></ul></div>
+<div class="card green">
+<svg viewBox="0 0 60 50" width="50" xmlns="http://www.w3.org/2000/svg"><circle cx="15" cy="15" r="8" fill="#E8F5E9" stroke="#43A047" stroke-width="1.5"/><circle cx="45" cy="15" r="8" fill="#E8F5E9" stroke="#43A047" stroke-width="1.5"/><circle cx="30" cy="38" r="8" fill="#E8F5E9" stroke="#43A047" stroke-width="1.5"/><path d="M22 18 L38 12 M40 22 L34 32 M23 22 L27 32" stroke="#43A047" stroke-width="1" marker-end="url(#ag)"/><defs><marker id="ag" markerWidth="5" markerHeight="4" refX="5" refY="2" orient="auto"><path d="M0,0 L5,2 L0,4" fill="#43A047"/></marker></defs></svg>
+<h4>2. Tự động hóa</h4><p>Nhiều bước, nhất quán</p><ul><li>Quy trình từng bước</li><li>Cổng xác thực</li><li>Template chuẩn</li></ul></div>
+<div class="card blue">
+<svg viewBox="0 0 60 50" width="50" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="10" width="22" height="30" rx="5" fill="#E3F2FD" stroke="#1976D2" stroke-width="1.5"/><rect x="33" y="10" width="22" height="30" rx="5" fill="#E3F2FD" stroke="#1976D2" stroke-width="1.5"/><path d="M27 25 L33 25" stroke="#1976D2" stroke-width="2"/></svg>
+<h4>3. Nâng cao MCP</h4><p>Hướng dẫn công cụ ngoài</p><ul><li>Phối hợp đa MCP</li><li>Domain knowledge</li><li>Xử lý lỗi</li></ul></div>
+</div>
+</div></div>
+
+<!-- YAML -->
+<div class="slide">
+<div class="slide-bg-decor"><svg width="100%" height="100%"><circle cx="92%" cy="15%" r="80" fill="#EE0033" opacity=".04"/></svg></div>
+<div class="slide-content">
+<h2>VIẾT YAML FRONTMATTER</h2><div class="divider"></div>
+<div class="slide-illust" style="margin-bottom:14px">
+<svg viewBox="0 0 500 80" xmlns="http://www.w3.org/2000/svg" style="max-width:480px">
+<rect x="0" y="5" width="150" height="70" rx="12" fill="#FFF0F3" stroke="#EE0033" stroke-width="2"/><text x="75" y="32" text-anchor="middle" font-size="10" fill="#EE0033" font-weight="700">name ★</text><text x="75" y="50" text-anchor="middle" font-size="9" fill="#555">kebab-case</text><text x="75" y="64" text-anchor="middle" font-size="8" fill="#888">viettel-report</text>
+<path d="M160 40 L190 40" stroke="#EE0033" stroke-width="1.5"/>
+<rect x="200" y="5" width="180" height="70" rx="12" fill="#FFF0F3" stroke="#EE0033" stroke-width="2"/><text x="290" y="28" text-anchor="middle" font-size="10" fill="#EE0033" font-weight="700">description ★</text><text x="290" y="46" text-anchor="middle" font-size="9" fill="#555">Làm gì + Khi nào dùng</text><text x="290" y="60" text-anchor="middle" font-size="8" fill="#888">&lt; 1024 ký tự</text>
+<path d="M390 40 L410 40" stroke="#888" stroke-width="1" stroke-dasharray="4"/>
+<rect x="420" y="10" width="75" height="28" rx="6" fill="#E8F5E9"/><text x="457" y="28" text-anchor="middle" font-size="8" fill="#2E7D32">license</text>
+<rect x="420" y="44" width="75" height="28" rx="6" fill="#E3F2FD"/><text x="457" y="62" text-anchor="middle" font-size="8" fill="#1565C0">metadata</text>
+</svg>
+</div>
+<div class="compare-grid">
+<div class="compare-box bad"><h4>❌ QUÁ CHUNG CHUNG</h4><pre><code>description: Giúp tạo tài liệu.</code></pre><p>→ Claude không biết khi nào kích hoạt</p></div>
+<div class="compare-box good"><h4>✅ CỤ THỂ, CÓ TRIGGER</h4><pre><code>description: Tạo báo cáo tuần/tháng
+  theo chuẩn Viettel. Sử dụng khi
+  "tạo báo cáo", "weekly report".</code></pre></div>
+</div>
+</div></div>
+
+<!-- TIÊU CHÍ THÀNH CÔNG -->
+<div class="slide">
+<div class="slide-bg-decor"><svg width="100%" height="100%"><rect x="-3%" y="55%" width="250" height="250" rx="50" fill="#E8F5E9" opacity=".12" transform="rotate(-10)"/></svg></div>
+<div class="slide-content">
+<h2>TIÊU CHÍ THÀNH CÔNG</h2><div class="divider"></div>
+<div class="slide-illust" style="margin-bottom:14px">
+<svg viewBox="0 0 400 90" xmlns="http://www.w3.org/2000/svg" style="max-width:380px">
+<rect x="10" y="10" width="120" height="70" rx="10" fill="#E8F5E9" stroke="#43A047" stroke-width="1.5"/><text x="70" y="36" text-anchor="middle" font-size="24" fill="#43A047" font-weight="900">>90%</text><text x="70" y="56" text-anchor="middle" font-size="9" fill="#555">Kích hoạt đúng</text>
+<rect x="145" y="10" width="120" height="70" rx="10" fill="#E3F2FD" stroke="#1976D2" stroke-width="1.5"/><text x="205" y="36" text-anchor="middle" font-size="24" fill="#1976D2" font-weight="900">0</text><text x="205" y="56" text-anchor="middle" font-size="9" fill="#555">API thất bại</text>
+<rect x="280" y="10" width="120" height="70" rx="10" fill="#FFF0F3" stroke="#EE0033" stroke-width="1.5"/><text x="340" y="36" text-anchor="middle" font-size="24" fill="#EE0033" font-weight="900">100%</text><text x="340" y="56" text-anchor="middle" font-size="9" fill="#555">Nhất quán</text>
+</svg>
+</div>
+<div class="two-col">
+<div class="card green"><span class="card-icon">📐</span><h4>Định lượng</h4><ul><li>Kích hoạt >90% truy vấn liên quan</li><li>0 lần API thất bại</li><li>Hoàn thành trong X lần gọi</li></ul></div>
+<div class="card blue"><span class="card-icon">🎯</span><h4>Định tính</h4><ul><li>Không cần prompt thêm</li><li>Hoàn thành không cần sửa</li><li>Nhất quán giữa các phiên</li></ul></div>
+</div>
+<div class="callout callout-viettel" style="margin-top:14px"><span class="callout-icon">👉</span><div><strong>Tiếp theo:</strong> Chương 3 — Kiểm thử và tối ưu Skill</div></div>
+</div></div>
+
+</div>
+<nav class="nav-bar"><div class="nav-left"><a href="index.html" class="home-link">🏠 Mục lục</a></div><div class="nav-center"><span class="slide-counter"><span id="current">1</span> / <span id="total"></span></span></div><div class="nav-right"><button class="nav-btn" id="prevBtn" onclick="prevSlide()">← Trước</button><a href="ch3-kiem-thu.html" class="nav-btn primary" id="nextBtn" onclick="return nextSlide(event)">Tiếp →</a></div></nav>
+<script>const slides=document.querySelectorAll('.slide');let current=0;const total=slides.length;document.getElementById('total').textContent=total;function showSlide(n){slides.forEach((s,i)=>{s.classList.remove('active','prev');if(i===n)s.classList.add('active');else if(i<n)s.classList.add('prev')});current=n;document.getElementById('current').textContent=n+1;document.getElementById('prevBtn').disabled=n===0;const nb=document.getElementById('nextBtn');if(n===total-1){nb.textContent='Bài tiếp →';nb.href='ch3-kiem-thu.html'}else{nb.textContent='Tiếp →';nb.removeAttribute('href')}document.getElementById('progress').style.width=((n+1)/total*100)+'%'}function nextSlide(e){if(current<total-1){if(e)e.preventDefault();showSlide(current+1);return false}else{var nb=document.getElementById('nextBtn');if(nb&&nb.href){window.location.href=nb.href}return true}return true}function prevSlide(){if(current>0)showSlide(current-1)}document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'||e.key==='Enter'){e.preventDefault();nextSlide(e)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prevSlide()}});showSlide(0);</script>
+</body></html>
